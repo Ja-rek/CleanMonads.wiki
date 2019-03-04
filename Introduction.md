@@ -33,7 +33,7 @@ Either can be used as an alternative for an exception or any "extra state" of an
 
 For example:
 ```csharp
- return bakery.GetBread(policyLoafDiscount)
+ bakery.GetBread(policyLoafDiscount)
     .Do(
        left: loaf => Send(loaf),
        right: bread => Send(bread.PackIn(CarryBag)));
