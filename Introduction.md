@@ -1,0 +1,50 @@
+# Introduction to Clean Monads
+
+## Maybe
+Maybe is an alternative for a nullable object to deal with null.
+
+For example: 
+```csharp
+ return id.Adjust(
+    val => val + 3,
+    nothing: 69);
+
+//or
+ return id.ValueOrZero();
+```
+
+instad of:
+```csharp
+ if (id == null)
+ {
+    return 69;
+ }
+ Else
+ {
+    return id + 3;
+ }
+
+//or
+ if (id == null) return 0;
+```
+
+## Either
+Either can be used as an alternative for an exception or any "extra state" of an application.
+
+For example:
+```csharp
+ return bakery.GetBread(policyLoafDiscount)
+    .Adjust(
+       left: loaf => loaf,
+       right: bread => bread.PackIn(CarryBag));
+
+//or
+ return bakery.GetBread()
+    .Map(brad => bread.PackIn(CarryBag))
+    .RightOr(AlternativeBread);
+```
+
+
+Of course, there are existing other monads but these two are most used in not functional (not pure functional) languages. The "Maybe type" you can know also as Optional type.
+
+It's was a very simple example, you will get why you should use the monad in a more complicated cases.
