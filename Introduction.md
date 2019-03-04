@@ -15,17 +15,17 @@ For example:
 
 instad of:
 ```csharp
- if (id == null)
+ if (id.HasValue)
  {
-    return 69;
+    return id.Value + 3;
  }
  Else
  {
-    return id + 3;
+    return 69;
  }
 
 //or
- if (id == null) return 0;
+ if (!id.HasValue) return 0;
 ```
 
 ## Either
