@@ -48,3 +48,6 @@ For example:
 Of course, there are existing other monads but these two are most used in not functional (not pure functional) languages. The "Maybe type" you can know also as Optional type.
 
 It's was a very simple example, you will get why you should use the monad in a more complicated cases.
+
+The advantage of monad is also that you don't need to write any comment to expose that the method returns any null or alternative state.
+You can see it on the type, for example: ``Maybe<Product>`` or ``Either<ErroState,Product>``
