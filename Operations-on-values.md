@@ -17,7 +17,7 @@ surname.Or("New name");
 ```
 You can also use Query LINQ sytax.
 ```csharp
- var sresult =                                                                                                         
+ var sresult = 
     from id in GetId()
     from employe in GetEmploye(id)
     from result in Payment.Payoff(employe, 2900)
