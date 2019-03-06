@@ -73,7 +73,7 @@ public Maybe<object> GetId()
 ```
 
 
-The `NothingOf` you should use when you want to create a "Maybe" of a specific type which has status Nothing. Status nothing means empty.
+The `NothingOf` you should use when you want to create a "Maybe" of a specific type which has status nothing. Status nothing means empty.
 
 ```csharp
 var val = NothingOf<int>;
