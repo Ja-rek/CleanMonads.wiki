@@ -42,7 +42,7 @@ Like this one:
  ```csharp
  GetName().DoWhenRight(Console.WritLine);
  ```
-## Create Monad
+## Return Nothing
 
 You can be confused about why in "MabyFactory" "Nothing" is represented as Method and Property.
 
@@ -59,10 +59,10 @@ For example:
 ```csharp
 public Maybe<int> GetId()
 {
-    return Nothing; // it' just shortened version of `NothingOf<int>`
+    return Nothing; // You can treat it just like shortened version of `NothingOf<int>`.
 }
 ```
-For `Maybe<object>` you can return just null
+For "reference type" like `Maybe<object>`, you can return simply a null.
 
 ```csharp
 public Maybe<object> GetId()
