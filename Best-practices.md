@@ -63,7 +63,7 @@ public Maybe<int> GetId()
     return Nothing; 
 }
 ```
-For "reference type" like `Maybe<object>`, you can return simply a null.
+For "reference type" like `Maybe<object>`, you can return a simply null.
 
 ```csharp
 public Maybe<object> GetId()
