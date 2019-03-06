@@ -42,3 +42,38 @@ Like this one:
  ```csharp
  GetName().DoWhenRight(Console.WritLine);
  ```
+## Create Monad
+
+You can be confused about why in "MabyFactory" "Nothing" is represented as Method and Property.
+
+So let's take a look at it:
+```csharp
+return Nothing; // returns Maybe<NotDefined>
+return NothingOf<int>(); // returns Maybe<int>
+```
+
+As you see property ``Nothing`` is returning `Maybe<NotDefined>`. This version you should use when there is a possibility to implicitly cast. 
+
+For example:
+
+```csharp
+public Maybe<int> GetId()
+{
+    return Nothing; // it' just shortened version of `NothingOf<int>`
+}
+```
+For `Maybe<object>` you can return just null
+
+```csharp
+public Maybe<object> GetId()
+{
+    return null;
+}
+```
+
+
+The `NothingOf` you should use when you want to create a "Maybe" of a specific type which has status Nothing. Status nothing means empty.
+
+```csharp
+var val = NothingOf<int>;
+```
