@@ -78,3 +78,26 @@ The `NothingOf` you should use when you want to create a "Maybe" of a specific t
 ```csharp
 var val = NothingOf<int>;
 ```
+
+The "Either" work in a similar way.
+
+```csharp
+return Right("text"); // Returns Either<NotDefined, string>. 
+return Left("error"); // Returns Either<string, NotDefined>.
+return EitherOf("error", "text") // Returns Either<string, string>.
+```
+
+So, when "either" represents two the same types, you should point which side you want to return; 
+Like that:
+```csharp
+public Either<string, string> GetName()
+{
+    return Right("Jhon");
+}
+```
+When types are different, you can return just a value.
+```csharp
+public Either<string, int> GetId()
+{
+    return 69;
+}
