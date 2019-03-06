@@ -1,4 +1,4 @@
-# Best practices                                                                                                                  
+# Best practices   
                  
 ## Do not assert null any more
                                
@@ -8,7 +8,7 @@ With [Fody/NullGuard](https://github.com/Fody/NullGuard) you don't need to creat
 Like:                                                                                                              
       
 ```csharp
-  ChangeName(string name)               
+  ChangeName(string name)
   {                                                            
      if(name == null) throw new Exception();            
 ```                                                                
@@ -59,7 +59,8 @@ For example:
 ```csharp
 public Maybe<int> GetId()
 {
-    return Nothing; // You can treat it just like shortened version of `NothingOf<int>`.
+    // You can treat it just like shortened version of `NothingOf<int>`.
+    return Nothing; 
 }
 ```
 For "reference type" like `Maybe<object>`, you can return simply a null.
